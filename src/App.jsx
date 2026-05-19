@@ -80,7 +80,7 @@ const EXPERIENCE = [
     role: "Front-End Developer",
     company: "Delivery App",
     type: "Freelance",
-    location: "Suez, Egypt (Remote)",
+    location: "Egypt (Remote)",
     period: "01/2026 – 03/2026",
     accent: "emerald",
     bullets: [
@@ -138,7 +138,7 @@ const CERTS = [
   {
     icon: "🎨",
     title: "Web Designer Certificate",
-    issuer: "Digital Egypt Youth (DEY) / Creativa Innovation Hubs",
+    issuer: "NTI Digital Egypt Youth (DEY) / Creativa Innovation Hubs",
     period: "Dec 2025 – Mar 2026",
     accent: "emerald",
   },
@@ -181,11 +181,25 @@ const SOCIAL = [
     color: "text-sky-400 border-sky-700 bg-sky-950",
   },
   {
-    icon: "@",
+    icon: "📬",
     label: "Email",
     sub: "moamenelfateh2@gmail.com",
     href: "mailto:moamenelfateh2@gmail.com",
-    color: "text-emerald-400 border-emerald-700 bg-emerald-950",
+    color: "text-emerald-400 border-blue-700 bg-blue-950",
+  },
+  {
+    icon: "🗫",
+    label: "Whatsapp",
+    sub: "+201027670404",
+    href: "https://wa.me/+201027670404",
+    color: "text-white-400 border-emerald-700 bg-emerald-950",
+  },
+  {
+    icon: "📱",
+    label: "Phone",
+    sub: "+201027670404",
+    color: "text-white-400 border-purple-500 bg-black-950",
+    isPhone: true,
   },
 ];
 
@@ -283,11 +297,11 @@ function useInView(threshold = 0.1) {
 }
 
 /* ─────────────────────────── SHARED ─────────────────────────── */
-function SectionWrapper({ id, bg = "bg-[#08080C]", children }) {
+function SectionWrapper({ id, bg = "bg-[#0A0A0F]", children }) {
   return (
     <section
       id={id}
-      className={`${bg} py-20 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8`}
+      className={`${bg} py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8`}
     >
       <div className="max-w-6xl mx-auto">{children}</div>
     </section>
@@ -415,10 +429,10 @@ function Nav() {
       </nav>
       {/* Tailwind keyframe injection */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap');
-        .font-display { font-family: 'Syne', sans-serif; }
-        .font-mono    { font-family: 'Space Mono', monospace; }
-        .font-body    { font-family: 'DM Sans', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap');
+        .font-display { font-family: 'Cairo', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+        .font-mono    { font-family: 'Space Mono', monospace; letter-spacing: 0.05em; }
+        .font-body    { font-family: 'Cairo', sans-serif; font-weight: 400; letter-spacing: -0.005em; }
         @keyframes blink  { 50% { opacity: 0 } }
         @keyframes pulse  { 0%,100%{box-shadow:0 0 6px #10B981}50%{box-shadow:0 0 18px #10B981} }
         @keyframes ripple { to   { transform:translate(-50%,-50%) scale(4); opacity:0 } }
@@ -596,7 +610,7 @@ function ProjectCard({ project, index }) {
         className={`h-0.75 w-full bg-linear-to-r ${a.bar} scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-350`}
       />
 
-      <div className="p-6 sm:p-7 flex flex-col flex-1 gap-4">
+      <div className="p-5 sm:p-6 flex flex-col flex-1 gap-4">
         {/* Header */}
         <div className="flex items-start gap-3">
           <span className="text-2xl mt-0.5">{project.icon}</span>
@@ -674,7 +688,7 @@ function Projects() {
   return (
     <SectionWrapper id="projects" bg="bg-[#08080C]">
       <SectionHeader label="SELECTED WORK" title="Projects" />
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 px-0 sm:px-4">
         {PROJECTS.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} />
         ))}
@@ -781,7 +795,7 @@ function Skills() {
   return (
     <SectionWrapper id="skills" bg="bg-[#08080C]">
       <SectionHeader label="EXPERTISE" title="Skills" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-0 sm:px-4">
         {SKILLS.map((group, gi) => (
           <FadeIn key={group.group} delay={gi * 0.07}>
             <div className="bg-white/2 border border-white/7 rounded-xl p-5 hover:bg-white/[.035] transition-colors duration-200 h-full">
@@ -842,7 +856,7 @@ function Education() {
       <p className="font-mono text-[11px] tracking-[.18em] text-slate-500 mb-5">
         COURSES & CERTIFICATIONS
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-0 sm:px-4">
         {CERTS.map((cert, i) => {
           const a = ACCENT[cert.accent];
           return (
@@ -932,6 +946,7 @@ function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle");
   const [focused, setFocused] = useState(null);
+  const [copied, setCopied] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1033,32 +1048,52 @@ function Contact() {
             connect — my inbox is always open.
           </p>
           <div className="flex flex-col gap-3">
-            {SOCIAL.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-4 p-4 bg-white/2 border border-white/6 rounded-xl hover:bg-white/4 hover:border-white/12 hover:translate-x-1.5 transition-all duration-200 group"
-              >
-                <span
-                  className={`font-mono text-[11px] px-2.5 py-1.5 rounded border shrink-0 ${s.color}`}
+            {SOCIAL.map((s) => {
+              const isPhone = s.isPhone;
+              const handlePhoneClick = (e) => {
+                if (isPhone) {
+                  e.preventDefault();
+                  navigator.clipboard.writeText(s.sub);
+                  setCopied(s.label);
+                  setTimeout(() => setCopied(null), 2000);
+                }
+              };
+              return (
+                <div
+                  key={s.label}
+                  onClick={isPhone ? handlePhoneClick : undefined}
+                  className={isPhone ? "cursor-pointer" : ""}
                 >
-                  {s.icon}
-                </span>
-                <div className="min-w-0">
-                  <p className="font-body text-sm font-medium text-slate-300">
-                    {s.label}
-                  </p>
-                  <p className="font-mono text-[10px] text-slate-600 truncate mt-0.5">
-                    {s.sub}
-                  </p>
+                  <a
+                    href={s.href || "#"}
+                    target={!isPhone ? "_blank" : undefined}
+                    rel={!isPhone ? "noreferrer" : undefined}
+                    className="flex items-center gap-4 p-4 bg-white/2 border border-white/6 rounded-xl hover:bg-white/4 hover:border-white/12 hover:translate-x-1.5 transition-all duration-200 group"
+                  >
+                    <span
+                      className={`font-mono text-[11px] px-2.5 py-1.5 rounded border shrink-0 ${s.color}`}
+                    >
+                      {s.icon}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-body text-sm font-medium text-slate-300">
+                        {s.label}
+                      </p>
+                      <p className="font-mono text-[10px] text-slate-600 truncate mt-0.5">
+                        {s.sub}
+                      </p>
+                    </div>
+                    <span className="ml-auto text-slate-600 group-hover:text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 text-base">
+                      {isPhone && copied === s.label
+                        ? "✓"
+                        : isPhone
+                          ? "🗐"
+                          : "↗"}
+                    </span>
+                  </a>
                 </div>
-                <span className="ml-auto text-slate-600 group-hover:text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 text-base">
-                  ↗
-                </span>
-              </a>
-            ))}
+              );
+            })}
           </div>
         </FadeIn>
       </div>
